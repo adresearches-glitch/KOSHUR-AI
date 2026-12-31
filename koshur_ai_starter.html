@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>KOSHUR AI</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#0d1423;--line:#25334a;--txt:#f3f6ff;--muted:#9aa9c2;--a:#8b7cff;--b:#4ad9e8;--green:#52d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#27204a 0,transparent 34%),var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090d18ed;backdrop-filter:blur(12px);z-index:3}
+.brand{font-size:20px;font-weight:900;letter-spacing:1.4px}.brand span{color:var(--a)}.sub{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+main{max-width:900px;margin:auto;padding:15px}.hero{padding:19px;border:1px solid #39345d;border-radius:18px;background:linear-gradient(135deg,#1b1c38,#111a2b 70%);margin-bottom:14px}
+.orb{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a99cff 18%,#6754e8 48%,#24214d 72%);box-shadow:0 0 28px #8270ff77;margin-bottom:12px}
+h1{font-size:25px;margin:0 0 6px}p{color:var(--muted);line-height:1.5;margin:6px 0}.tag{font-size:10px;color:var(--b);font-weight:800;letter-spacing:1.4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile,.chatbox,.settings{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.tile{cursor:pointer;text-align:left;color:var(--txt);font:inherit}.tile:active{transform:scale(.98)}.tile b{display:block;margin:7px 0 3px}.tile small{color:var(--muted)}.ico{font-size:21px}
+.section{display:none}.section.active{display:block}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);background:#111a2b;color:var(--muted);padding:8px 12px;border-radius:20px;font-size:12px}.chip.active{color:white;border-color:var(--a);background:#29234d}
+.chatbox{min-height:300px;display:flex;flex-direction:column;gap:10px}.messages{display:flex;flex-direction:column;gap:9px;flex:1;max-height:48vh;overflow:auto}.msg{padding:10px 12px;border-radius:12px;max-width:90%;white-space:pre-wrap;line-height:1.45}.bot{background:#1b2940;align-self:flex-start}.user{background:#443a83;align-self:flex-end}.composer{display:flex;gap:7px}.composer input{flex:1;min-width:0}
+input,textarea{background:#0a1120;border:1px solid #34435c;color:var(--txt);padding:12px;border-radius:10px;font:inherit;width:100%}button{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(120deg,var(--a),#6654d9);color:white;font-weight:800;font:inherit;cursor:pointer}button.secondary{background:#202d43;border:1px solid #35445d}button:disabled{opacity:.45}
+.paneltitle{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}.note{font-size:12px;color:var(--muted);background:#0d1423;padding:11px;border-radius:10px;border:1px solid var(--line)}
+.list{display:grid;gap:9px}.rowitem{display:flex;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1423}
+footer{text-align:center;color:#65738b;font-size:11px;padding:22px}
+@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.hero{padding:16px}h1{font-size:22px}.tile{padding:12px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">KOSHUR <span>AI</span></div><div class="sub">YOUR ALL-IN-ONE AI WORKSPACE</div></div><button class="secondary" onclick="show('admin')">Admin</button></header>
+<main>
+<section id="home" class="section active">
+<div class="hero"><div class="orb"></div><div class="tag">WELCOME TO YOUR AI SPACE</div><h1>What can we create today?</h1><p>Chat, write, learn, code and organise your ideas in one place.</p><button onclick="show('chat')">Start chatting →</button></div>
+<div class="paneltitle"><b>Explore tools</b><span class="tag">KOSHUR AI</span></div>
+<div class="grid">
+<button class="tile" onclick="show('chat')"><span class="ico">✦</span><b>AI Chat</b><small>Ask and explore ideas</small></button>
+<button class="tile" onclick="show('writing')"><span class="ico">✎</span><b>Writing Studio</b><small>Drafts and rewriting</small></button>
+<button class="tile" onclick="show('study')"><span class="ico">▤</span><b>Study Helper</b><small>Learn step by step</small></button>
+<button class="tile" onclick="show('coding')"><span class="ico">⌘</span><b>Code Assistant</b><small>Understand code</small></button>
+<button class="tile" onclick="show('files')"><span class="ico">▧</span><b>Document Desk</b><small>Plan PDF integration</small></button>
+<button class="tile" onclick="show('image')"><span class="ico">◈</span><b>Image Studio</b><small>Plan image AI integration</small></button>
+</div>
+<div class="paneltitle"><b>Project status</b></div><div class="note">Starter build • Local interface • AI provider not connected yet</div>
+</section>
+<section id="chat" class="section">
+<div class="paneltitle"><b>✦ AI Chat</b><button class="secondary" onclick="clearChat()">New chat</button></div>
+<div class="chatbox"><div id="messages" class="messages"><div class="msg bot">Welcome to KOSHUR AI. This is the interface preview. Connect an AI provider through a secure backend to enable real AI answers.</div></div><div class="composer"><input id="prompt" placeholder="Message KOSHUR AI…" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">Send</button></div></div>
+<div class="note" style="margin-top:10px">Preview mode: replies are local examples, not generated by an AI model.</div>
+</section>
+<section id="writing" class="section"><div class="paneltitle"><b>✎ Writing Studio</b></div><textarea id="writeText" rows="7" placeholder="Paste or write your text here…"></textarea><p class="note">Writing tools will use the connected AI provider after setup. Your text stays in this page for this preview.</p><button onclick="copyText()">Copy text</button></section>
+<section id="study" class="section"><div class="paneltitle"><b>▤ Study Helper</b></div><p>Plan a learning assistant with explanations, examples and practice questions.</p><div class="note">AI connection required for generated answers. No academic answers are generated in this preview.</div></section>
+<section id="coding" class="section"><div class="paneltitle"><b>⌘ Code Assistant</b></div><textarea rows="7" placeholder="Paste code here to prepare a code review request…"></textarea><div class="note">Code explanation and debugging will be enabled when a model is connected.</div></section>
+<section id="files" class="section"><div class="paneltitle"><b>▧ Document Desk</b></div><div class="note">Planned: upload PDFs, extract text, summarise documents and ask questions about files. File processing is not enabled in this starter build.</div></section>
+<section id="image" class="section"><div class="paneltitle"><b>◈ Image Studio</b></div><div class="note">Planned: connect an image-generation provider. Image generation is not enabled in this starter build.</div></section>
+<section id="admin" class="section"><div class="paneltitle"><b>Admin workspace</b><span class="tag">OWNER CONTROLS — PREVIEW</span></div><div class="settings"><b>Project identity</b><p>KOSHUR AI</p><div class="rowitem"><span>Interface status</span><b style="color:var(--green)">Ready</b></div><div class="rowitem"><span>AI provider</span><b>Not connected</b></div><div class="rowitem"><span>Authentication</span><b>Not configured</b></div><div class="rowitem"><span>Backend</span><b>Not deployed</b></div></div><p class="note" style="margin-top:12px">This is a public preview screen, not secure authentication. Before launch, add a private admin login and server-side access controls. Never put API keys in the APK or frontend.</p></section>
+<div class="bar"><button class="chip active" onclick="show('home',this)">⌂ Home</button><button class="chip" onclick="show('chat',this)">✦ Chat</button><button class="chip" onclick="show('admin',this)">⚙ Admin</button></div>
+</main><footer>KOSHUR AI • Starter interface • Third-party AI services require their own terms and credentials</footer>
+<script>
+function show(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bar .chip').forEach(c=>c.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function send(){let i=document.getElementById('prompt'),v=i.value.trim();if(!v)return;let m=document.getElementById('messages');let u=document.createElement('div');u.className='msg user';u.textContent=v;m.appendChild(u);let b=document.createElement('div');b.className='msg bot';b.textContent='Thanks! The chat interface is working. To get real AI responses, KOSHUR AI needs a model API connected through a secure backend. This preview does not send your message anywhere.';m.appendChild(b);i.value='';m.scrollTop=m.scrollHeight}
+function clearChat(){document.getElementById('messages').innerHTML='<div class="msg bot">New chat started. Connect an AI provider to enable real answers.</div>'}
+function copyText(){let t=document.getElementById('writeText');t.select();try{document.execCommand('copy');alert('Copied')}catch(e){alert('Select and copy your text')}}
+</script>
+</body></html>
